@@ -907,7 +907,12 @@ function renderGrid() {
     const winPct = Math.round((winCnt / maxBar) * 100);
     const losePct = Math.round((loseCnt / maxBar) * 100);
     const tiePct = Math.round((tieCnt / maxBar) * 100);
-    const nextBadge = `<span style="font-size:10.5px">Chỉ thống kê lịch sử</span>`;
+    const pr = t.pred;
+    const cauLbl = pr && pr.cau ? ((pr.cau.type === 'DAI' ? 'DÀI' : pr.cau.type === 'NHAY' ? 'NHẢY' : 'HỖN HỢP') + ' ' + pr.cau.length + ' TAY') : '';
+    const nextBadge = pr && pr.du_doan
+      ? `<span style="font-size:10.5px;font-weight:800;color:${pr.code === 'P' ? '#2563eb' : '#dc2626'}">▶ VÁN TỚI: ${pr.du_doan} ${pr.code === 'P' ? pr.probP : pr.probB}% · CẦU ${cauLbl} · TC ${pr.confidence}${pr.evaluated ? ` · ĐOÁN ${pr.win}Đ/${pr.loss}S ${pr.acc}%` : ''}</span>`
+      : (pr ? `<span style="font-size:10.5px;font-weight:800">▶ VÁN TỚI: HÒA 50/50</span>`
+            : `<span style="font-size:10.5px">Chờ đủ 10 phiên để đoán</span>`);
 
     return `
       <article class="t-card">
@@ -1222,19 +1227,22 @@ async function launchNativeSystemPiP() {
 /* ==================== FETCH DATA ==================== */
 async function loadAllTables(force = false) {
   try {
-    const [tablesRes, statsRes, health] = await Promise.all([
+    const [tablesRes, statsRes, health, predRes] = await Promise.all([
       fetch('/tables').then(r=>r.json()),
       fetch('/api/thongke').then(r=>r.json()),
-      fetch('/health').then(r=>r.json())
+      fetch('/health').then(r=>r.json()),
+      fetch('/api/dudoan').then(r=>r.json()).catch(()=>({success:false,data:[]}))
     ]);
     if (!tablesRes.success || !statsRes.success) throw new Error('API không hợp lệ');
     const statMap = Object.fromEntries((statsRes.data||[]).map(x=>[String(x.table).toUpperCase(),x]));
+    const predMap = Object.fromEntries(((predRes&&predRes.data)||[]).map(x=>[String(x.table).toUpperCase(),x]));
     allTablesData = (tablesRes.data||[]).map(x=>{
       const st=statMap[String(x.table).toUpperCase()]||{};
       const seq=String(x.result||'').split('').filter(c=>'BPT'.includes(c));
       return {table:x.table,shoeId:x.shoeId||'',round:x.round||seq.length,seq,totalHands:seq.length,
         countP:seq.filter(c=>c==='P').length,countB:seq.filter(c=>c==='B').length,ties:seq.filter(c=>c==='T').length,
-        correct:0,wrong:0,evaluated:0,accuracy:0,hands:st.hands||[]};
+        correct:0,wrong:0,evaluated:0,accuracy:0,hands:st.hands||[],
+        pred:predMap[String(x.table).toUpperCase()]||null};
     }).filter(x=>x.seq.length);
     $('sysText').textContent='Đang hoạt động'; $('sysDot').style.background='#16a34a';
     if(health && health.uptime!=null){$('uptimeText').textContent=`Uptime: ${Math.floor(health.uptime/60)}m · DB: SQLite`;}
@@ -1250,8 +1258,19 @@ async function openTableDetail(tableId) {
   try {
     const res=await fetch('/api/history?table='+encodeURIComponent(tableId)).then(r=>r.json());
     if(!res.success) throw new Error(res.error||'Không tải được lịch sử');
+    const pr=((allTablesData.find(z=>String(z.table)===String(tableId))||{}).pred)||null;
+    const predHtml=pr?`<div class="modal-summary" style="margin-bottom:10px;background:#ffde59"><div class="ms-item"><small>DỰ ĐOÁN VÁN TỚI</small><strong style="color:${pr.code==='P'?'#2563eb':pr.code==='B'?'#dc2626':'#0d0d0d'}">${pr.du_doan||'HÒA 50/50'}</strong></div><div class="ms-item"><small>TIN CẬY</small><strong>${pr.confidence}%</strong></div><div class="ms-item"><small>CẦU</small><strong>${pr.cau.type==='DAI'?'DÀI':pr.cau.type==='NHAY'?'NHẢY':'HỖN HỢP'} ${pr.cau.length} TAY</strong></div></div>`:'';
     const rows=(res.hands||[]).map(h=>`<tr><td>#${h.van}</td><td><span class="tag-side ${h.ket_qua_code}">${h.ket_qua==='TIE'?'HÒA':h.ket_qua}</span></td></tr>`).join('');
-    $('modalTableBody').innerHTML=`<div class="modal-summary"><div class="ms-item"><small>TỔNG SỐ VÁN</small><strong>${res.total}</strong></div><div class="ms-item"><small>PLAYER</small><strong>${res.countP}</strong></div><div class="ms-item"><small>BANKER</small><strong>${res.countB}</strong></div><div class="ms-item"><small>HÒA</small><strong>${res.countT}</strong></div></div><table class="hist-table"><thead><tr><th>Ván</th><th>Kết quả</th></tr></thead><tbody>${rows||'<tr><td colspan="2">Chưa có dữ liệu</td></tr>'}</tbody></table>`;
+    let logHtml='';
+    try{
+      const lg=await fetch('/api/predlog?table='+encodeURIComponent(tableId)+'&limit=30').then(r=>r.json());
+      if(lg.success&&lg.data.length){const s=lg.summary;
+        logHtml=`<div style="margin:14px 0 6px;font-weight:800">LỊCH SỬ DỰ ĐOÁN ĐÚNG/SAI</div>
+        <div class="modal-summary"><div class="ms-item"><small>TỔNG</small><strong>${s.total}</strong></div><div class="ms-item"><small>ĐÚNG</small><strong style="color:#16a34a">${s.win}</strong></div><div class="ms-item"><small>SAI</small><strong style="color:#dc2626">${s.loss}</strong></div><div class="ms-item"><small>HÒA</small><strong>${s.tie}</strong></div><div class="ms-item"><small>TỈ LỆ</small><strong>${s.acc}%</strong></div></div>
+        <table class="hist-table"><thead><tr><th>Ván</th><th>Đoán</th><th>Thực tế</th><th>KQ</th></tr></thead><tbody>${lg.data.map(r=>`<tr><td>#${r.round}</td><td><span class="tag-side ${r.code}">${r.du_doan} ${r.code==='P'?r.probP:r.probB}%</span></td><td><span class="tag-side ${r.actual}">${r.actual==='T'?'HÒA':r.actual}</span></td><td><b style="color:${r.outcome==='WIN'?'#16a34a':r.outcome==='TIE'?'#4b5563':'#dc2626'}">${r.outcome==='WIN'?'ĐÚNG':r.outcome==='TIE'?'HÒA':'SAI'}</b></td></tr>`).join('')}</tbody></table>`;
+      } else { logHtml=`<div style="margin:14px 0 6px;color:#4b5563;font-weight:700">Chưa có phiên đoán nào được chấm đúng/sai</div>`; }
+    }catch(e){}
+    $('modalTableBody').innerHTML=predHtml+`<div class="modal-summary"><div class="ms-item"><small>TỔNG SỐ VÁN</small><strong>${res.total}</strong></div><div class="ms-item"><small>PLAYER</small><strong>${res.countP}</strong></div><div class="ms-item"><small>BANKER</small><strong>${res.countB}</strong></div><div class="ms-item"><small>HÒA</small><strong>${res.countT}</strong></div></div><table class="hist-table"><thead><tr><th>Ván</th><th>Kết quả</th></tr></thead><tbody>${rows||'<tr><td colspan="2">Chưa có dữ liệu</td></tr>'}</tbody></table>`+logHtml;
   } catch(e){$('modalTableBody').innerHTML=`<div style="color:#dc2626;font-weight:800">${e.message}</div>`;}
 }
 
