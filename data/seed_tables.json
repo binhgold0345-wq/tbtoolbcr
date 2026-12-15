@@ -1,0 +1,210 @@
+[
+  {
+    "length": 10,
+    "result": "PBPBPPPTBT",
+    "round": "11",
+    "shoeId": "8726",
+    "status": "active",
+    "table": "11"
+  },
+  {
+    "length": 51,
+    "result": "PBBBTBBPPPBBBBBPBBBPBBPPBPBBPBBBTBBPPPPPBPBBPBBBTBP",
+    "round": "52",
+    "shoeId": "6220",
+    "status": "active",
+    "table": "12"
+  },
+  {
+    "length": 48,
+    "result": "BBBPBPBPPBPPPPBTBPBPBPBPPPBPPBPPPBPBBTPPPPPBPPBP",
+    "round": "49",
+    "shoeId": "55633",
+    "status": "active",
+    "table": "13"
+  },
+  {
+    "length": 67,
+    "result": "PPPBPPPPPPPPPPPBBBBBPPBBPBBBBPTBBPPPBPPPPPBPPBTPBBBBPPPTPTBBPBPPBPB",
+    "round": "68",
+    "shoeId": "10457",
+    "status": "active",
+    "table": "14"
+  },
+  {
+    "length": 51,
+    "result": "BBPPBBBPBBPPTPPBPPBPPPPBBPBPPPBBPPBBPPBBBTBBTPPBPPB",
+    "round": "52",
+    "shoeId": "3345",
+    "status": "active",
+    "table": "15"
+  },
+  {
+    "length": 13,
+    "result": "BBPPBBPPBBPPB",
+    "round": "14",
+    "shoeId": "49738",
+    "status": "active",
+    "table": "8"
+  },
+  {
+    "length": 32,
+    "result": "BBTTPPPPBBBBPBBPPPBBBBPBPBBBPBBP",
+    "round": "33",
+    "shoeId": "30457",
+    "status": "active",
+    "table": "C01"
+  },
+  {
+    "length": 21,
+    "result": "BBPBBPBTPTPBBBBBBBBBB",
+    "round": "22",
+    "shoeId": "31358",
+    "status": "active",
+    "table": "C02"
+  },
+  {
+    "length": 41,
+    "result": "BBPPPBBPPPPPPBPPBPPBPPBPBBTBPPPPPPBBTBBBB",
+    "round": "42",
+    "shoeId": "29474",
+    "status": "active",
+    "table": "C03"
+  },
+  {
+    "length": 25,
+    "result": "BBPPBBPPPBBPBPBPPPBBBBPPB",
+    "round": "26",
+    "shoeId": "27449",
+    "status": "active",
+    "table": "C04"
+  },
+  {
+    "length": 18,
+    "result": "PBPPPBBPBBPPTBBPPB",
+    "round": "19",
+    "shoeId": "28774",
+    "status": "active",
+    "table": "C05"
+  },
+  {
+    "length": 7,
+    "result": "BPBBPPP",
+    "round": "8",
+    "shoeId": "26427",
+    "status": "active",
+    "table": "C06"
+  },
+  {
+    "length": 11,
+    "result": "PTTPPBPBPPB",
+    "round": "12",
+    "shoeId": "27974",
+    "status": "active",
+    "table": "C07"
+  },
+  {
+    "length": 16,
+    "result": "BPBBTPPBBBBBPBPB",
+    "round": "17",
+    "shoeId": "26509",
+    "status": "active",
+    "table": "C08"
+  },
+  {
+    "length": 51,
+    "result": "BPPTPPBPBPPBPPPPPPBBPPPBBPTPBPPPTBPBTPBPBPBBBBBBBPB",
+    "round": "52",
+    "shoeId": "28329",
+    "status": "active",
+    "table": "C09"
+  },
+  {
+    "length": 14,
+    "result": "PBPPBBBBPBPPPB",
+    "round": "15",
+    "shoeId": "29973",
+    "status": "active",
+    "table": "C10"
+  },
+  {
+    "length": 46,
+    "result": "BBBPPBBPPBPPBBPBBBBPPPBBPBPTPPBBPBBBBPTBBBBPBP",
+    "round": "47",
+    "shoeId": "26079",
+    "status": "active",
+    "table": "C11"
+  },
+  {
+    "length": 20,
+    "result": "PPBBPTBPBBPBPBPBPPBB",
+    "round": "20",
+    "shoeId": "24081",
+    "status": "active",
+    "table": "C12"
+  },
+  {
+    "length": 12,
+    "result": "PPBPBTTTBBBB",
+    "round": "13",
+    "shoeId": "18324",
+    "status": "active",
+    "table": "C13"
+  },
+  {
+    "length": 3,
+    "result": "BBP",
+    "round": "4",
+    "shoeId": "14731",
+    "status": "active",
+    "table": "C14"
+  },
+  {
+    "length": 19,
+    "result": "BBTBBBPPPPBBBPPBTBB",
+    "round": "20",
+    "shoeId": "8191",
+    "status": "active",
+    "table": "C17"
+  },
+  {
+    "length": 59,
+    "result": "BPTPPPTBPBTPPBPPTBBBBTBPPTPBBPBTPPPBTTPBPPBPBPBTTBBPPPPTPBB",
+    "round": "60",
+    "shoeId": "8038",
+    "status": "active",
+    "table": "C18"
+  },
+  {
+    "length": 36,
+    "result": "BPBPPBPPPBBBBPBBPBBPBPBPPPPBPBBBPBBP",
+    "round": "37",
+    "shoeId": "6690",
+    "status": "active",
+    "table": "C19"
+  },
+  {
+    "length": 52,
+    "result": "BPBPPBTBPTBBPPPBTBPBPBBBPBPBBPBBBPBPBPBPBBPBPPPPBPBB",
+    "round": "53",
+    "shoeId": "6334",
+    "status": "active",
+    "table": "C20"
+  },
+  {
+    "length": 16,
+    "result": "PPPPBBPBPBBBPBPB",
+    "round": "17",
+    "shoeId": "6171",
+    "status": "active",
+    "table": "C21"
+  },
+  {
+    "length": 14,
+    "result": "PBPTBTPBPTTBTB",
+    "round": "15",
+    "shoeId": "5502",
+    "status": "active",
+    "table": "C22"
+  }
+    ]
